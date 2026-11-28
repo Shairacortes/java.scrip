@@ -1,0 +1,93 @@
+// Esperar a que todo el contenido del HTML cargue antes de ejecutar el código
+document.addEventListener('DOMContentLoaded', () => {
+  
+  // 1. Desplazamiento suave (Smooth Scroll) para los enlaces del menú y el footer
+  const enlaces = document.querySelectorAll('a[href^="#"]');
+  
+  enlaces.forEach(enlace => {
+    enlace.addEventListener('click', (e) => {
+      e.preventDefault();
+      const idDestino = enlace.getAttribute('href');
+      const seccionDestino = document.querySelector(idDestino);
+      
+      if (seccionDestino) {
+        seccionDestino.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // 2. Botón dinámico para activar/desactivar Modo Oscuro
+  const nav = document.querySelector('header nav ul');
+  const liBoton = document.createElement('li');
+  const botonTema = document.createElement('button');
+  
+  botonTema.textContent = '🌙 Modo Oscuro';
+  botonTema.style.cssText = `
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-family: inherit;
+  `;
+
+  liBoton.appendChild(botonTema);
+  nav.appendChild(liBoton);
+
+  let modoOscuro = false;
+
+  botonTema.addEventListener('click', () => {
+    modoOscuro = !modoOscuro;
+    
+    const body = document.body;
+    const tarjetas = document.querySelectorAll('.card, .hero');
+    const titulos = document.querySelectorAll('.hero-caption h2, .content-section h3');
+    const textos = document.querySelectorAll('.hero-caption p, .card p, .content-section > p');
+
+    if (modoOscuro) {
+      body.style.backgroundColor = '#0f172a';
+      body.style.color = '#f1f5f9';
+      tarjetas.forEach(el => el.style.backgroundColor = '#1e293b');
+      titulos.forEach(el => el.style.color = '#f8fafc');
+      textos.forEach(el => el.style.color = '#cbd5e1');
+      botonTema.textContent = '☀️ Modo Claro';
+    } else {
+      body.style.backgroundColor = '#f9fafb';
+      body.style.color = '#1f2937';
+      tarjetas.forEach(el => el.style.backgroundColor = '#ffffff');
+      titulos.forEach(el => el.style.color = '#111827');
+      textos.forEach(el => el.style.color = '#4b5563');
+      botonTema.textContent = '🌙 Modo Oscuro';
+    }
+  });
+
+  // 3. Efecto de elevación al pasar el mouse sobre las tarjetas
+  const cards = document.querySelectorAll('.card');
+  
+  cards.forEach(card => {
+    card.style.transition = 'transform 0.25s ease, box-shadow 0.25s ease';
+    
+    card.addEventListener('mouseenter', () => {
+      card.style.transform = 'translateY(-5px)';
+      card.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.12)';
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'translateY(0)';
+      card.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
+    });
+  });
+
+  // 4. Actualizar automáticamente el año en el footer
+  const footerTexto = document.querySelector('.footer-bottom p');
+  const anioActual = new Date().getFullYear();
+  if (footerTexto) {
+    footerTexto.innerHTML = `&copy; ${anioActual} MiSitioWeb. Todos los derechos reservados.`;
+  }
+
+});
